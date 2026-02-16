@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رمضان كريم | أنيميشن مبهر</title>
+  <!-- خطوط عربية جميلة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome للأيقونات (نسخة مجانية) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #1b0f2e, #0b0719 80%);
+      font-family: 'Amiri', 'Cairo', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* حاوية النجوم (تُملأ بواسطة JS) */
+    .stars-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      background-color: #fffbe9;
+      border-radius: 50%;
+      box-shadow: 0 0 10px 2px rgba(255, 255, 180, 0.6);
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 20px 5px #f9f3b0; }
+    }
+
+    /* الهلال الرئيسي */
+    .moon {
+      position: absolute;
+      top: 8%;
+      left: 8%;
+      width: 130px;
+      height: 130px;
+      background: #f9f1cb;
+      border-radius: 50%;
+      box-shadow: 0 0 50px 20px rgba(255, 240, 150, 0.5), 0 0 100px 40px #ffdd77;
+      z-index: 2;
+      animation: moonGlow 4s infinite alternate;
+    }
+
+    .moon::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 20px;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle at 30% 30%, #1b0f2e, #0b0719);
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    @keyframes moonGlow {
+      0% { box-shadow: 0 0 50px 15px rgba(255, 240, 150, 0.6), 0 0 100px 40px #ffcc66; }
+      100% { box-shadow: 0 0 70px 30px rgba(255, 240, 150, 0.9), 0 0 140px 70px #ffaa33; }
+    }
+
+    /* حاوية الفوانيس المعلقة */
+    .lanterns-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 5%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .lantern {
+      width: 70px;
+      height: 100px;
+      background: linear-gradient(145deg, #f6b83e, #d4881a);
+      border-radius: 40% 40% 30% 30% / 60% 60% 20% 20%;
+      position: relative;
+      transform-origin: top center;
+      animation: swing 3s infinite alternate ease-in-out;
+      box-shadow: 0 0 30px 5px #ffb347;
+      margin-top: 15px;
+    }
+
+    /* مقبض الفانوس */
+    .lantern::before {
+      content: '';
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 25px;
+      background: #a65d1a;
+      border-radius: 30% 30% 0 0;
+      box-shadow: 0 0 8px #c97e2e;
+    }
+
+    /* fanous*/
+    .lantern::after {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 35px;
+      background: #a9835c;
+      box-shadow: 0 0 5px #cc9f6b;
+    }
+
+    /* feu fanous*/
+    .lantern .flame {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 22px;
+      background: radial-gradient(circle at 30% 20%, #fff9b0, #ff8800);
+      border-radius: 50% 50% 20% 20%;
+      animation: flicker 1.5s infinite alternate;
+      box-shadow: 0 0 25px 8px #ffaa33;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 0.7; transform: translateX(-50%) scale(0.9); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1.3); box-shadow: 0 0 35px 15px #ffaa33; }
+    }
+
+    @keyframes swing {
+      0% { transform: rotate(3deg); }
+      100% { transform: rotate(-5deg); }
+    }
+
+    /* تأخيرات مختلفة للفوانيس لجعلها أكثر طبيعية */
+    .lantern:nth-child(1) { animation-duration: 2.7s; }
+    .lantern:nth-child(2) { animation-duration: 3.3s; }
+    .lantern:nth-child(3) { animation-duration: 2.9s; }
+    .lantern:nth-child(4) { animation-duration: 3.7s; }
+
+    /* المحتوى النصي في المنتصف */
+    .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: #f9efd5;
+      text-shadow: 0 0 15px #d4a74d, 0 0 30px #aa7c3f;
+      padding: 20px;
+      background: rgba(10, 5, 20, 0.3);
+      backdrop-filter: blur(5px);
+      border-radius: 60px 60px 30px 30px;
+      border: 1px solid rgba(255, 215, 120, 0.4);
+      max-width: 90%;
+      width: 700px;
+      margin: 0 20px;
+      animation: contentAppear 2s ease-out;
+    }
+
+    @keyframes contentAppear {
+      0% { opacity: 0; transform: scale(0.7); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .ramadan-title {
+      font-size: clamp(3rem, 15vw, 6rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      animation: textGlow 3s infinite alternate;
+      letter-spacing: 2px;
+      line-height: 1.3;
+    }
+
+    @keyframes textGlow {
+      0% { text-shadow: 0 0 15px #f5c67b, 0 0 30px #c99c47; }
+      100% { text-shadow: 0 0 30px #ffe4a1, 0 0 60px #ffb347, 0 0 90px #ff9933; }
+    }
+
+    .greeting {
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      font-weight: 600;
+      color: #fff2d7;
+      margin-bottom: 0.5rem;
+      animation: fadeInOut 4s infinite;
+    }
+
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 1; text-shadow: 0 0 30px #fdffc4; }
+    }
+
+    .date {
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      font-family: 'Cairo', sans-serif;
+      background: rgba(0, 0, 0, 0.4);
+      display: inline-block;
+      padding: 0.5rem 2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      border: 1px solid #e0b354;
+      box-shadow: 0 0 25px #ffbb33;
+      margin-top: 1rem;
+    }
+
+    /* زخارف إضافية متحركة (نجوم زينة) */
+    .ornament {
+      position: absolute;
+      font-size: 2rem;
+      color: #f6c978;
+      opacity: 0.4;
+      animation: rotateOrnament 8s infinite linear;
+      z-index: 3;
+    }
+
+    @keyframes rotateOrnament {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.2); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .ornament1 { top: 20%; right: 5%; }
+    .ornament2 { bottom: 15%; left: 3%; animation-duration: 12s; }
+    .ornament3 { top: 60%; left: 15%; animation-duration: 10s; }
+
+    /* طبقة رملية خفيفة في الأسفل */
+    .sand-dunes {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(to top, #2f1e2e, transparent);
+      z-index: 0;
+    }
+
+    /* مسجد مبسط (صورة ظلية) */
+    .mosque-silhouette {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 3%;
+      padding: 0 10px;
+      z-index: 6;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .mosque-silhouette span {
+      font-size: clamp(4rem, 20vw, 8rem);
+      color: #1f1325;
+      text-shadow: 0 -5px 10px #412f44, 0 0 15px #755c7a;
+      animation: mosqueFloat 5s infinite alternate;
+    }
+
+    @keyframes mosqueFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-5px); text-shadow: 0 -10px 20px #8f79a0; }
+    }
+
+    /* تحسين للجوال */
+    @media (max-width: 600px) {
+      .lanterns-container {
+        padding: 0 2%;
+      }
+      .lantern {
+        width: 50px;
+        height: 75px;
+      }
+      .moon {
+        width: 90px;
+        height: 90px;
+        top: 5%;
+        left: 3%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- النجوم التي سيتم إنشاؤها بواسطة JS -->
+  <div class="stars-container" id="stars-container"></div>
+
+  <!-- الهلال -->
+  <div class="moon"></div>
+
+  <!-- فوانيس معلقة متأرجحة -->
+  <div class="lanterns-container">
+    <div class="lantern"><div class="flame"></div></div>
+    <div class="lantern"><div class="flame"></div></div>
+    <div class="lantern"><div class="flame"></div></div>
+    <div class="lantern"><div class="flame"></div></div>
+  </div>
+
+  <!-- زخارف إضافية (نجوم زينة) -->
+  <div class="ornament ornament1">⭐</div>
+  <div class="ornament ornament2">🌙</div>
+  <div class="ornament ornament3">✨</div>
+
+  <!-- النص الرئيسي -->
+  <div class="content">
+    <h1 class="ramadan-title">رمضان كريم</h1>
+    <p class="greeting">كل عام وأنتم بخير</p>
+    <p class="date">رمضان 1447 هـ</p>
+  </div>
+
+  <!-- صورة ظلية لمساجد بسيطة (أيقونات) -->
+  <div class="mosque-silhouette">
+    <span>🕌</span>
+    <span>⛲</span>
+    <span>🕌</span>
+  </div>
+
+  <!-- كثبان رملية زخرفية -->
+  <div class="sand-dunes"></div>
+
+  <script>
+    (function() {
+      // إنشاء مئات النجوم المتلألئة ديناميكياً
+      const starsContainer = document.getElementById('stars-container');
+      const numberOfStars = 150;
+
+      for (let i = 0; i < numberOfStars; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+
+        // حجم عشوائي بين 2px و 6px
+        const size = Math.random() * 5 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+
+        // موضع عشوائي
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+
+        // تأخير عشوائي للوميض
+        const delay = Math.random() * 5;
+        star.style.animationDelay = delay + 's';
+
+        // مدة مختلفة قليلاً
+        const duration = Math.random() * 3 + 2;
+        star.style.animationDuration = duration + 's';
+
+        starsContainer.appendChild(star);
+      }
+
+      // إضافة بعض النجوم الكبيرة (القمرية) بشكل متفرق
+      for (let i = 0; i < 15; i++) {
+        const bigStar = document.createElement('div');
+        bigStar.classList.add('star');
+        const size = Math.random() * 8 + 4;
+        bigStar.style.width = size + 'px';
+        bigStar.style.height = size + 'px';
+        bigStar.style.left = Math.random() * 100 + '%';
+        bigStar.style.top = Math.random() * 100 + '%';
+        bigStar.style.animationDelay = Math.random() * 4 + 's';
+        bigStar.style.animationDuration = (Math.random() * 4 + 3) + 's';
+        bigStar.style.boxShadow = '0 0 20px 6px #ffecaa';
+        starsContainer.appendChild(bigStar);
+      }
+    })();
+  </script>
+
+  <!-- إضافة تأثيرات خفيفة عند تحريك الماوس (اختياري) -->
+  <script>
+    (function() {
+      // حركة خفيفة للخلفية استجابة للماوس (تأثير parallax بسيط للفوانيس)
+      const lanterns = document.querySelectorAll('.lantern');
+      const moon = document.querySelector('.moon');
+      const content = document.querySelector('.content');
+
+      document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 20;
+        const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+        if (lanterns.length) {
+          lanterns.forEach((lantern, index) => {
+            const factor = (index + 1) * 0.5;
+            lantern.style.transform = `translate(${x * factor * 0.3}px, ${y * factor * 0.2}px) rotate(${x * 0.2}deg)`;
+          });
+        }
+
+        if (moon) {
+          moon.style.transform = `translate(${x * 0.5}px, ${y * 0.3}px)`;
+        }
+
+        if (content) {
+          content.style.transform = `translate(${x * 0.2}px, ${y * 0.1}px)`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
